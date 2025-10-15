@@ -1,0 +1,36 @@
+# ---------------------------------------------
+# Clasificación de Acciones de Usuarios
+# Aprendizaje Supervisado - Reglas Simples
+# ---------------------------------------------
+
+import pandas as pd
+
+# 1️⃣ Datos de ejemplo
+data = {
+    "Usuario": ["user01", "user02", "user03", "user04", "user05"],
+    "Acción": ["Combate", "Exploración", "Interacción social", "Combate", "Exploración"],
+    "Duración (segundos)": [120, 300, 180, 90, 240],
+    "Resultado": ["Victoria", "Descubrimiento", "Mensaje enviado", "Derrota", "Sin hallazgos"]
+}
+
+df = pd.DataFrame(data)
+
+# 2️⃣ Función de clasificación basada en reglas
+def clasificar_accion(row):
+    if row["Acción"] == "Combate" and row["Duración (segundos)"] >= 100:
+        return "Combate largo"
+    elif row["Acción"] == "Combate" and row["Duración (segundos)"] < 100:
+        return "Combate corto"
+    elif row["Acción"] == "Exploración":
+        return "Exploración"
+    elif row["Acción"] == "Interacción social":
+        return "Interacción social"
+    else:
+        return "Desconocida"
+
+# 3️⃣ Aplicar la función a todos los usuarios
+df["Clasificación"] = df.apply(clasificar_accion, axis=1)
+
+# 4️⃣ Mostrar resultados
+print("📊 Clasificación de Acciones de Usuarios")
+print(df)
